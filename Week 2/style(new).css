@@ -1,0 +1,420 @@
+@import
+url('https://fonts.googleapis.com/css?family=Poppins:300,400,500,600,700,800,900&display=swap');
+
+
+/* Reset default margins and padding */
+
+*{
+    margin: 0;
+    padding: 0;
+}
+
+/* root = "html" untuk css (bagian css paling awal/top setelah body) --> cuma buat best practice aja */
+/* sekarang cuma digunakan untuk namain warna carousel (bukan warna body) --> biar ga usah ribet tulis hex atau rgba setiap kali */
+:root{
+    --primary-color: rgba(123, 109, 141, 0.5);
+    --brand-color: #0a2a43;
+    --primary-solid:rgba(123, 109, 141, 1);
+}
+
+body{
+    background: #0a2a43;
+    min-height:1500px;          /* make the page tall enough to scroll */
+}
+
+
+/* DESKTOP: PARALLAX */
+
+section:before{
+    content: '';        /* ??? */
+    position: absolute;
+    bottom: 0;
+    height: 100px;
+    width: 100%;
+    background: linear-gradient(to top, #0a2a43, transparent);
+    z-index: 1000;
+}
+
+section:after{
+    content:'';
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 100%;
+    background: #0a2a43;
+    z-index: 1000;
+    mix-blend-mode: color;          /* blend the background color */
+}
+
+
+/* Container for parallax elements */
+section{
+    position: relative;
+    height: 100vh;                  /* full viewport height */
+    width: 100%;
+    overflow: hidden;               /* hide elements that move out of bounds */
+    display: flex;
+    justify-content: center;        /* center the text horizontally */
+    align-items: center;            /* center the text vertically */
+}
+
+
+/* Style all images within the section */
+section img{
+    position: absolute;             /* stack them on top of each other */
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 100%;
+    object-fit: cover;              /* ensure images cover the area without distortion */
+    pointer-events: none;           /* prevent users from clicking/dragging images */
+}
+
+
+/* Spesific styling for text and layers */
+#text{
+    position: relative;
+    color: #fff;
+    font-size: 10em;
+    z-index: 1;                     /* text is behind the road but in front of mountains */
+    font-weight: 900;               /* make text bold */
+}
+
+#road{
+    z-index: 2;                    /* road is the topmost layer */
+}
+
+
+
+/* DESKTOP: ACCORDION (CAROUSEL) */
+
+.carousel{
+    width: 60%;
+    margin: 20% auto;
+    
+    /* margin bottom: untuk kasih jarak antara carousel dengan scroll-marker (karena scroll-marker bukan bagian dari carousel itu sendiri) */
+    margin-bottom: 50px;    
+
+    background-image: url(bg-2.jpg);
+    background-repeat: no-repeat;
+    background-size: cover;
+
+    display: flex;
+    gap: 2em;
+    
+    border-radius: 20px;
+    
+    overflow-x: auto;
+
+    scroll-behavior: smooth;
+
+    anchor-name: --carousel;
+
+    /* supaya scrolling quotesnya selalu berhenti per kotak. */
+    scroll-snap-type: x mandatory;
+
+    /* buat titik bulat di bawah slide (tentukan posisi nya mau di atas carousel (before) atau di bawah carousel (after) */
+    scroll-marker-group: after;
+}
+
+/* untuk menghapus scroll bar bawaan css */
+.carousel::-webkit-scrollbar{
+    display: none;
+}
+
+/* buat button untuk arah kiri-kanan */
+.carousel::scroll-button(left), .carousel::scroll-button(right) {
+    content: '←';
+    border: none;
+    /* background-color: var(--primary-color); */
+    background-color: var(--primary-color);
+    font-family: Concolas;
+    font-size: 28px;
+    color: white;
+    height: 50px;
+    width: 50px;
+    border-radius: 50%;
+    padding-bottom: .1em;
+    cursor: pointer;
+
+    position: fixed;
+    position-anchor: --carousel;
+    position-area: left center;
+
+    translate: 50%;
+}
+
+.carousel::scroll-button(right){
+    content: '→';
+    position-area: right center;
+    translate: -50%;
+}
+
+/* perilaku button kalo sudah di slide terakhir */
+.carousel::scroll-button(left):disabled, .carousel::scroll-button(right):disabled{
+    opacity: 0.5;
+    cursor: auto;
+}
+
+.carousel::scroll-marker-group{
+    display: flex;
+    justify-content: center;
+    gap: .5em;
+    margin-top: 20px;
+    margin-bottom: 20%;
+}
+
+.quotes-slide{
+    /* border-box tidak bersifat inherited (kalo ditaro di body, maka hanya berlaku di body saja). */
+    box-sizing: border-box;     
+    
+    color: #fff;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 25px;
+    text-align: center;
+    padding: 50px;
+    
+    display: flex;
+    /* urutan 3 elemen flelx (secara terurut): */
+    /* flex-grow: 0;
+    flex-shrink: 0;
+    flex-basis: 100%; */
+    flex: 0 0 100%;
+    align-items: center;
+    gap: 50px;
+
+    /* buat efek blend antara background-image dengan background-color untuk quotes-slide */
+    background-color: var(--primary-color);
+    
+    /* supaya selalu mulai scroll per 1 kotak */
+    scroll-snap-align: start;
+}
+
+.quotes-slide::scroll-marker{
+    content: '';
+    height: .8em;
+    width: .8em;
+    background-color: var(--primary-color);
+    border-radius: 50%;
+}
+
+.quotes-slide::scroll-marker:target-current{
+    background-color: #fff;
+}
+
+.quotes-text{
+    color: #fff;
+    margin-bottom: 1em;
+}
+
+img{
+    align-items: left;
+}
+
+
+
+/* DESKTOP: PARAGRAPH */
+.container{
+    height: 100vh;
+
+    /* position: relative --> sebagai anchor :(kalo ga ada, maka container::before akan mengikuti posisi body langsung!! */
+    position: relative;
+    overflow: hidden;
+}
+
+/* elemen palsu CSS --> menjadi layer "palsu" paling belakang */
+.container::before{
+    content:"";
+    /* position: absolute --> sebagai posisi yang bebas diatur di dalam position relative si container */
+    position: absolute;
+    inset: 0;
+
+    background-image: url(bg-6.jpg);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    opacity: 0.5;
+
+    /* mengatur posisi layer (0 --> paling belakang) */
+    z-index: 0;
+}
+
+.knowledge-container{ 
+    width: 100%;
+
+    margin: auto;
+
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    justify-content: center;
+
+    font-size: 20px;
+    padding: 70px;
+
+    column-gap: 50px;
+
+    color: white;
+
+    position: relative;
+
+    /* mengatur posisi layer (1 --> di depan z-index: 0) */
+    z-index: 1;
+}
+
+.facts-text{
+    grid-column: 1;
+    margin-bottom: 30px;
+}
+
+.sub-facts{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 40% 40%;
+    text-align: center;
+
+    /* supaya text dan gambar dalam sub-facts bisa center secara vertikal */
+    align-items: center;
+
+    row-gap: 75px;
+}
+
+.facts-image-1{
+    grid-row: 1;
+    grid-column: 1;
+    align-items: center;
+    justify-content: center;
+}
+
+.text-1{
+    grid-row: 1;
+    grid-column: 2;
+    text-align: justify;
+}
+
+.facts-image-2{
+    grid-row: 2;
+    grid-column: 2;
+    align-items: center;
+    justify-content: center;
+}
+
+.text-2{
+    grid-row: 2;
+    grid-column: 1;
+    text-align: justify;
+}
+
+
+
+/* DESKTOP: ACCORDION (HIDDEN BOX) */
+
+.accordion{
+    height: 100vh;
+    
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-image: url(bg-2.jpg);
+    background-blend-mode: overlay;
+
+    margin: auto;
+    
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 50px;
+}
+
+.faq-header{
+    background-image: url(bg-3.jpg);
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+
+    font-size: 50px;
+    text-align: center;
+    color:rgb(252, 255, 231);
+    line-height: 1.6;
+}
+
+.faq-container{
+    width: 70%;
+
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    grid-column-gap: 25px;
+    /* grid-row-gap: 25px; */
+
+    margin: 0 auto;
+    text-align:center;
+    
+    background-color:beige;
+    padding: 25px;
+    border-radius: 20px;
+}
+
+/* reset margin p di faq-container */
+.faq-container p{
+    margin:0;
+}
+
+.faq-number, .faq-text{
+    font-size: 30px;
+    font-weight: 400;
+}
+
+.hidden-box{
+    grid-column: 2;
+
+    /* sembunyikan hidden-box */
+    display: none;
+}
+
+.hidden-box.show{
+    display: block;
+}
+
+.hidden-box p, .hidden-box ul{
+    font-size: 25px;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.hidden-box ul{
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+
+.faq-container button{
+
+    /* cara manual unset semua properti button */
+
+    /* border: none; */
+    /* hilangkan background default */
+    /* background: none;           */
+    /* hilangkan focus outline */ 
+    /* outline: none;             */
+    /* hilangkan shadow kalau ada */ 
+    /* box-shadow: none;            */
+    /* appearance: none;   */
+
+    /* reset semua properti button (langsung!!) */
+    all: unset;
+    cursor: pointer;
+}
+
+
+.button-down{
+    height: 40px;
+    width: 40px;
+
+    transition: 0.3s; 
+}
+
+.rotate{
+    transform: rotate(180deg);
+}

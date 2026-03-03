@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, intial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384rbsA2VBKQhggwzxH7pPCaAqO46MgnOM80zW1RWuH61DGLwZJEdK2Kadq2F9CUG65" crossorigin="anonymous"> 
+    <link rel="stylesheet" href="style(new).css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+    <title>Parallax (revisi)</title>
+</head>
+
+<body>
+
+    <!-- DESKTOP: PARALLAX -->
+    <section>
+        <img src="bg.jpg" id="bg">
+        <img src="moon.png" id="moon">
+        <img src="mountain.png" id="mountain">
+        <img src="road.png" id="road">
+        <h2 id="text">Moon Light</h2>
+    </section>
+
+
+    <!-- DESKTOP: ACCORDION (CAROUSEL) -->
+
+    <div class="carousel">
+        <div class="quotes-slide">
+            <img src="oscar-wilde.jpg" alt="photo" width="200px" length="200px">
+            
+            <!-- Buat container khusus untuk flex bisa mudah memisahkan foto dengan text-text -->
+            <div class="quotes-container">
+                <div class="quotes-text">
+                    “We are all in the gutter, but some of us are looking at the stars.” 
+                </div>
+                
+                <div class="quotes-writer">
+                    ~ Oscar Wilde
+                </div>
+            </div>
+        </div>
+
+        <div class="quotes-slide">
+            <img src="stephen-hawking-2.jpg" alt="photo" width="200px" length="200px">
+    
+            <div class="quotes-container">
+                <div class="quotes-text">
+                    “Look up at the stars, not down at your feet.”
+                </div>
+
+                <div class="quotes-writer">
+                    ~ Stephen Hawking
+                </div>
+            </div>
+        </div>
+
+        <div class="quotes-slide">
+            <img src="leornado-da-vinci-2.jpg" alt="photo" width="200px" lenght="300px">
+
+            <div class="quotes-container">
+                <div class="quotes-text">
+                    “Fix your course on a star and you’ll navigate any storm.”
+                </div>
+
+                <div class="quotes-writer">
+                    ~ Leonardo Da Vinci
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+    <!-- DESKTOP: PARAGRAPH -->
+    <div class="container">
+        <div class="knowledge-container">
+            <div class="facts-text-container">
+                <div class="facts-text">
+                    <strong>Stars</strong>....
+
+                    We often see stars as the source of light in the night sky, not knowing that they are formed in clouds of interstellar gas and dust called “nebulae”.
+                    These clouds are mostly molecular hydrogen, and eventually being nudged into a spinning motion, perhaps by a shock wave from a nearby supernova explosion.
+                    Clumps begin to form, and they get hotter and hotter as they gain more mass. When the temperature inside such a “young stellar object” reaches 10 million degrees Celsius, 
+                    a process called “nuclear fusion” ignites, and a star is born.
+                </div>
+
+                <div class="facts-text">
+                    Stars may “live” longer than humans do – ranging from tens of millions to billions of years – but eventually, they, too, come to the ends of their lives.
+                    the process of star death starts out the same for all stars: they run out of fuel. For much of its life, a star fuses hydrogen to make helium. 
+                    When that runs out, then the star fuses helium, and then carbon. Each level of fusion releases more energy, which heats up the star.
+                </div>
+            </div>
+
+            <div class="sub-facts">
+                <div class="facts-image-1">
+                    <img src="sirius-dog-star.jpg" alt="image-1" width="200px">
+                </div>
+                    <div class="text-1"><p>
+                        The brightest star in our night sky and also the brightest star in the constellation of Canis Major, the Big Dog.
+                        It lies 8.3 light-years away from us.
+                        Sirius was used by ancient people as a way to mark the change of seasons and as a navigational aid for long sea voyages.
+                    </p></div>
+                
+                    <div class="text-2"><p>
+                        In the Milky Way Galaxy, about three-fourths of the stars are red dwarfs.
+                        Red dwarf stars have masses from about 0.08 to 0.6 times that of the Sun - which it can have lifetimes of trillions of years. 
+                    Once Red dwarfs become hotter and smaller, they turning themselves into blue dwarfs and finally ending their lives as white dwarfs.
+                    </p></div>
+                <div class="facts-image-2">
+                    <img src="red-dwarf.jpg" alt="image-2" width="200px">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- DESKTOP: ACCORDION (HIDDEN BOX) -->
+
+    <div id="app">
+        <div class="accordion">
+
+            <h1 class="faq-header">FAQ's About Stars</h1>
+            <div class="faq-container">
+                <p class="faq-number">01</p>
+                <p class="faq-text">Do stars actually twinkle?</p>
+
+                <button>
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="button-down">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
+                    </svg>
+                </button>
+
+                <div class="hidden-box">  
+                    <p class="faq-description">
+                        No. Stars appear to twinkle from Earth because of turbulence in the atmosphere, which bends the light, known as atmospheric distortion.
+                    </p>
+                
+                </div>
+            </div>
+
+            <div class="faq-container">
+                <p class="faq-number">02</p>
+                <p class="faq-text">Why are stars different colors?</p>
+
+                <button>
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="button-down">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
+                    </svg>
+                </button>
+                <div class="hidden-box">  
+                    <p class="faq-description"> 
+                        Colors indicate surface temperature. Hotter stars appear blue or white, while cooler stars appear red or orange.
+                    </p>
+                </div>
+            </div>
+
+            <div class="faq-container">
+                <p class="faq-number">03</p>
+                <p class="faq-text">What are constellations?</p>
+
+                <button>
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="button-down">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
+                    </svg>
+                </button>
+                <div class="hidden-box">  
+                    <p class="faq-description">
+                        Constellations are 88 officially recognized, imaginary patterns of stars in the night sky used to map the heavens.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</body>
+
+
+<script src="script.js"></script>
+
+
+</html>

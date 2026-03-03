@@ -1,0 +1,159 @@
+body{
+    background-color: #eacff8;
+}
+
+
+.title{
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    text-align: center;
+    color: whitesmoke;
+    background-color:#e84981;
+    padding: 20px;
+    margin: 20%;
+    margin-top: 20px;
+    margin-bottom: 50px;
+}
+
+
+.profile-picture{
+    /*ukuran foto nya*/
+    width: 150px;
+    height: 150px;
+    object-fit: cover;       /*supaya ratio fotonya fit ke ukuran fotonya*/
+    border: solid #333 3px;
+    box-shadow: 0 0 10px rgb(0, 0, 0, 0.5);    
+    border-radius: 50%;
+
+    display: flex;
+    margin-left: auto;        
+    margin-right: auto;        
+
+}
+
+
+.quote{
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    color:whitesmoke;
+    background-color:#7a4dce;
+    text-align: center;
+    padding: 10px;
+    border-radius: 15px;
+    border-style:double;
+    border-color: pink;
+    border-width:7px;
+    margin-left: 30%;
+    margin-right: 30%; 
+
+    animation: scale 3s infinite;
+}
+
+.information{
+    margin-left: 10%
+}
+
+
+.work-record{
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    text-align: left;
+    color: whitesmoke;
+    background-color:#e84981;
+    padding: 15px;
+    display:inline-block;
+    margin-top: 50px;
+    margin-bottom: 10px;
+}
+
+.affiliation-item{
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    background-color:bisque;
+    padding: 15px;
+    margin-top:10px;
+    margin-right: 60%;
+    border-radius:15px;
+    border-left-style:inset;
+    border-color: #7c4fd0;
+    border-width: 3px;
+
+    list-style: none;
+}
+
+.affiliation-item:hover {
+    transform: scale(110%);
+    box-shadow: 1px 1px 2px rgba(0, 0, 0, 0.4);
+}
+
+.biodata{
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    text-align: left;
+    color: whitesmoke;
+    background-color:#e84981;
+    padding: 15px;
+    display:inline-block;
+    margin-top: 50px;
+    margin-bottom: 10px;
+}
+
+
+.interest-item{
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    margin-top: 10px;    /*memisahkan antar sub-point*/
+    background-color: aquamarine;
+    text-align: left;
+    padding-left: 10px;
+    padding: 15px;
+    margin-right: 60%;     /*memperpendek kotak sub-point nya*/
+    border-radius: 15px;
+    /* border-style:ridge; */
+    /* border-style:dashed; */
+    /* border-style:double; */
+    /* border-style:groove; */
+    /* border-style:inset;  */
+    border-left-style: inset;
+    border-color: #7c4fd0;
+    border-width: 3px;
+}
+
+
+.skills-item{
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    margin-top: 10px;
+    background-color: aqua;
+    text-align: left;
+    padding: 15px;
+    margin-right: 60%;
+    border-radius: 15px;
+    border-left-style: inset;
+    border-color: #7c4fd0;
+    border-width: 3px;
+}
+
+
+.family-tree{
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    text-align: left;
+    color: whitesmoke;
+    background-color:#e84981;
+    padding: 15px;
+    display:inline-block;
+    margin-top: 50px;
+    margin-bottom: 10px;
+}
+
+.family-item{
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    margin-top: 10px;
+    background-color: peachpuff;
+    text-align: left;
+    padding: 15px;
+    margin-right: 60%;
+    border-radius: 15px;
+    border-left-style: inset;
+    border-color: #7c4fd0;
+    border-width: 3px;
+}
+
+
+@keyframes scale {
+    from { transform: scale(0%);}
+    to {transform: scale(100%)}
+}
